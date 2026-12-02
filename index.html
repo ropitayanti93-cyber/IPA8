@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Sains: Memahami Gerak Benda dan Ragam Gaya</title>
+  <style>
+    :root {
+      --primary-blue: #1565c0;
+      --light-blue: #e3f2fd;
+      --primary-green: #2e7d32;
+      --light-green: #e8f5e9;
+      --accent-yellow: #ffb300;
+      --accent-yellow-soft: #fff8e1;
+      --white: #ffffff;
+      --bg-page: #f4f8fb;
+      --text-dark: #1e293b;
+      --text-muted: #475569;
+      --danger: #d32f2f;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(21, 101, 192, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* HEADER & NAVIGASI */
+    header {
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+      color: var(--white);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: var(--accent-yellow);
+      color: #1e293b;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .student-pill {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    nav.main-nav {
+      background: var(--white);
+      border-bottom: 2px solid var(--light-blue);
+      padding: 10px 16px;
+      display: none;
+      overflow-x: auto;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: 2px solid transparent;
+      background: var(--light-blue);
+      color: var(--primary-blue);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      background: #bbdefb;
+    }
+
+    .nav-btn.active {
+      background: var(--primary-blue);
+      color: var(--white);
+      border-color: var(--accent-yellow);
+    }
+
+    /* CONTAINER & SECTION */
+    .container {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      border-top: 5px solid var(--primary-blue);
+    }
+
+    .card.green-top {
+      border-top-color: var(--primary-green);
+    }
+
+    .card.yellow-top {
+      border-top-color: var(--accent-yellow);
+    }
+
+    h2.section-title {
+      color: var(--primary-blue);
+      font-size: 1.55rem;
+      margin-bottom: 8px;
+    }
+
+    p.section-sub {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    /* HALAMAN PEMBUKA */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--light-green);
+      color: var(--primary-green);
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: 2rem;
+      color: var(--primary-blue);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .cp-box {
+      background: var(--accent-yellow-soft);
+      border-left: 4px solid var(--accent-yellow);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary-blue);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(21, 101, 192, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #0d47a1;
+    }
+
+    .btn-green {
+      background: var(--primary-green);
+      color: var(--white);
+    }
+
+    .btn-green:hover {
+      background: #1b5e20;
+    }
+
+    .btn-yellow {
+      background: var(--accent-yellow);
+      color: #1e293b;
+    }
+
+    .btn-yellow:hover {
+      background: #ffa000;
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--primary-blue);
+      border: 2px solid var(--primary-blue);
+    }
+
+    /* ANIMASI HERO */
+    .hero-anim-box {
+      background: linear-gradient(180deg, #e3f2fd 0%, #e8f5e9 100%);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      border: 2px dashed #90caf9;
+    }
+
+    @keyframes bikeMove {
+      0%, 100% { transform: translateX(-18px); }
+      50% { transform: translateX(18px); }
+    }
+
+    @keyframes wheelSpin {
+      100% { transform: rotate(360deg); }
+    }
+
+    .anim-bike {
+      animation: bikeMove 3.2s ease-in-out infinite;
+    }
+
+    .wheel {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: wheelSpin 1.4s linear infinite;
+    }
+
+    /* MATERI BERTAHAP */
+    .materi-stepper {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .step-pill {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      background: var(--white);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .step-pill.active {
+      background: var(--primary-green);
+      color: var(--white);
+      border-color: var(--primary-green);
+    }
+
+    .materi-pane {
+      display: none;
+    }
+
+    .materi-pane.active {
+      display: block;
+    }
+
+    .formula-box {
+      background: var(--light-blue);
+      border-left: 5px solid var(--primary-blue);
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin: 14px 0;
+      font-weight: 600;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .info-tile {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .info-tile h4 {
+      color: var(--primary-blue);
+      margin-bottom: 6px;
+    }
+
+    .badge-sentuh {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .badge-taksentuh {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    /* SIMULASI INTERAKTIF */
+    .sim-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .sim-tab {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--primary-blue);
+      background: var(--white);
+      color: var(--primary-blue);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sim-tab.active {
+      background: var(--primary-blue);
+      color: var(--white);
+    }
+
+    .sim-panel {
+      display: none;
+    }
+
+    .sim-panel.active {
+      display: block;
+    }
+
+    .canvas-stage {
+      width: 100%;
+      height: 220px;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 78%, #86efac 78%, #22c55e 100%);
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #bae6fd;
+      margin: 14px 0;
+    }
+
+    .sim-box {
+      width: 72px;
+      height: 54px;
+      background: var(--accent-yellow);
+      border: 3px solid #b45309;
+      border-radius: 10px;
+      position: absolute;
+      bottom: 48px;
+      left: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #1e293b;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .force-arrow {
+      position: absolute;
+      bottom: 68px;
+      left: 0;
+      height: 12px;
+      background: var(--danger);
+      border-radius: 6px;
+      transition: width 0.2s;
+    }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .telemetry {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .tele-item {
+      background: var(--light-blue);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      color: var(--primary-blue);
+      font-size: 0.92rem;
+    }
+
+    /* GALERI ILUSTRASI & VIDEO */
+    .illus-card {
+      background: var(--white);
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .illus-svg {
+      width: 100%;
+      max-width: 240px;
+      height: 140px;
+      margin: 0 auto 10px;
+      display: block;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .video-box {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #0f172a;
+    }
+
+    .video-box iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* GAME DRAG AND DROP */
+    .game-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 780px) {
+      .game-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .drag-bank {
+      background: var(--light-blue);
+      padding: 16px;
+      border-radius: 14px;
+      min-height: 260px;
+    }
+
+    .drag-item {
+      background: var(--white);
+      border: 2px solid var(--primary-blue);
+      color: var(--text-dark);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      cursor: grab;
+      user-select: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      transition: transform 0.15s, border-color 0.2s;
+    }
+
+    .drag-item.selected-touch {
+      border-color: var(--accent-yellow);
+      background: var(--accent-yellow-soft);
+      transform: scale(1.02);
+    }
+
+    .drop-zones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .drop-zone {
+      background: #f8fafc;
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 12px;
+      min-height: 110px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .drop-zone.drag-over {
+      background: var(--light-green);
+      border-color: var(--primary-green);
+    }
+
+    .drop-zone h4 {
+      color: var(--primary-green);
+      margin-bottom: 8px;
+      font-size: 0.98rem;
+    }
+
+    .matched-badge {
+      background: var(--light-green);
+      border: 1px solid var(--primary-green);
+      color: #14532d;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* KUIS INTERAKTIF */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--light-blue);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .diff-badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .diff-mudah { background: #dcfce7; color: #166534; }
+    .diff-sedang { background: #fef3c7; color: #92400e; }
+    .diff-hots { background: #fee2e2; color: #991b1b; }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      background: var(--white);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.18s;
+      font-weight: 500;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary-blue);
+      background: var(--light-blue);
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: var(--primary-green);
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .feedback-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      background: #dcfce7;
+      border-left: 5px solid var(--primary-green);
+      color: #14532d;
+    }
+
+    .feedback-box.err {
+      background: #fee2e2;
+      border-left: 5px solid var(--danger);
+      color: #7f1d1d;
+    }
+
+    /* EVALUASI AKHIR */
+    .score-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 16px auto;
+      border: 6px solid var(--accent-yellow);
+      box-shadow: var(--shadow);
+    }
+
+    .score-circle span.num {
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .eval-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.4rem;
+      color: var(--primary-blue);
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .status-toast {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge">IPA KELAS VIII</span>
+        <h1>Petualangan Sains: Gerak Benda &amp; Ragam Gaya</h1>
+      </div>
+      <div id="studentBadge" class="student-pill"></div>
+    </div>
+  </header>
+
+  <!-- NAVIGASI UTAMA -->
+  <nav id="mainNav" class="main-nav">
+    <div class="nav-inner">
+      <button class="nav-btn active" onclick="showSection('materi', this)">📚 Materi</button>
+      <button class="nav-btn" onclick="showSection('simulasi', this)">🧪 Simulasi Lab</button>
+      <button class="nav-btn" onclick="showSection('ilustrasi', this)">🎬 Ilustrasi &amp; Video</button>
+      <button class="nav-btn" onclick="showSection('game', this)">🎮 Game Gaya</button>
+      <button class="nav-btn" onclick="showSection('kuis', this)">📝 Kuis (15 Soal)</button>
+      <button class="nav-btn" onclick="showSection('evaluasi', this)">🏆 Evaluasi &amp; LKPD</button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- 1. HALAMAN PEMBUKA -->
+    <section id="sec-pembuka" class="section active">
+      <div class="card">
+        <div class="hero-grid">
+          <div>
+            <span class="hero-tag">Kurikulum Merdeka • Fase D (SMP Kelas VIII)</span>
+            <h2 class="hero-title">PETUALANGAN SAINS: MEMAHAMI GERAK BENDA DAN RAGAM GAYA</h2>
+            <p>Selamat datang, Ilmuwan Muda! Mari menjelajahi bagaimana benda bergerak, bagaimana gaya memengaruhi kecepatan serta bentuk benda, dan penerapannya di sekitar kita.</p>
+
+            <div class="cp-box">
+              <strong>Capaian Pembelajaran (CP):</strong> Peserta didik mampu menganalisis ragam gaya.<br>
+              <strong>Nilai Karakter:</strong> Rasa ingin tahu, berpikir kritis, teliti, mandiri, dan tanggung jawab.
+            </div>
+
+            <div class="form-group">
+              <label for="inputNama">Nama Lengkap Peserta Didik</label>
+              <input type="text" id="inputNama" placeholder="Contoh: Raka Pratama" />
+            </div>
+            <div class="form-group">
+              <label for="inputKelas">Kelas</label>
+              <select id="inputKelas">
+                <option value="">-- Pilih Kelas --</option>
+                <option value="VIII-A">VIII-A</option>
+                <option value="VIII-B">VIII-B</option>
+                <option value="VIII-C">VIII-C</option>
+                <option value="VIII-D">VIII-D</option>
+                <option value="VIII-E">VIII-E</option>
+                <option value="VIII-F">VIII-F</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" onclick="mulaiBelajar()">🚀 Mulai Belajar Sekarang</button>
+          </div>
+
+          <!-- Ilustrasi Animasi Benda Bergerak -->
+          <div class="hero-anim-box">
+            <svg viewBox="0 0 320 200" width="100%" height="200" aria-label="Animasi Sepeda Bergerak">
+              <rect x="0" y="160" width="320" height="40" fill="#2e7d32" rx="6" />
+              <line x1="10" y1="175" x2="310" y2="175" stroke="#ffffff" stroke-width="3" stroke-dasharray="16 12" />
+              <circle cx="270" cy="40" r="22" fill="#ffb300" />
+              <g class="anim-bike">
+                <circle class="wheel" cx="110" cy="138" r="22" fill="none" stroke="#1565c0" stroke-width="5" />
+                <line class="wheel" x1="110" y1="116" x2="110" y2="160" stroke="#1565c0" stroke-width="2" />
+                <circle class="wheel" cx="205" cy="138" r="22" fill="none" stroke="#1565c0" stroke-width="5" />
+                <line class="wheel" x1="205" y1="116" x2="205" y2="160" stroke="#1565c0" stroke-width="2" />
+                <polyline points="110,138 148,105 188,105 205,138 148,138 110,138" fill="none" stroke="#d32f2f" stroke-width="4" />
+                <line x1="148" y1="105" x2="142" y2="90" stroke="#1e293b" stroke-width="4" />
+                <rect x="132" y="86" width="20" height="6" rx="3" fill="#1e293b" />
+                <line x1="188" y1="105" x2="184" y2="88" stroke="#1e293b" stroke-width="4" />
+                <line x1="175" y1="88" x2="195" y2="88" stroke="#1e293b" stroke-width="4" />
+                <!-- Panah Gaya -->
+                <line x1="55" y1="120" x2="90" y2="120" stroke="#ffb300" stroke-width="5" />
+                <polygon points="90,113 104,120 90,127" fill="#ffb300" />
+              </g>
+            </svg>
+            <p style="font-weight:700; color:var(--primary-blue); margin-top:8px;">
+              Gaya otot kayuhan kaki menghasilkan gerak maju pada sepeda!
+            </p>
+            <div style="margin-top:12px;">
+              <a id="linkDocsHero" href="#" target="_blank" class="btn btn-outline" style="font-size:0.88rem; padding:8px 14px;">
+                📄 Buka Rangkuman &amp; LKPD (Google Docs)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tujuan Pembelajaran -->
+      <div class="card green-top">
+        <h3 style="color:var(--primary-green); margin-bottom:10px;">🎯 Tujuan Pembelajaran</h3>
+        <div class="grid-3">
+          <div class="info-tile"><strong>1. Konsep Dasar</strong><br>Menjelaskan pengertian gerak dan gaya secara tepat.</div>
+          <div class="info-tile"><strong>2. Jarak &amp; Perpindahan</strong><br>Membedakan panjang lintasan dengan perubahan posisi.</div>
+          <div class="info-tile"><strong>3. Kelajuan &amp; Kecepatan</strong><br>Menghitung kelajuan skalar dan kecepatan vektor.</div>
+          <div class="info-tile"><strong>4. Identifikasi Gaya</strong><br>Mengelompokkan gaya sentuh dan gaya tak sentuh.</div>
+          <div class="info-tile"><strong>5. Analisis Pengaruh Gaya</strong><br>Menganalisis dampak gaya pada gerak dan bentuk benda.</div>
+          <div class="info-tile"><strong>6. Aplikasi Nyata</strong><br>Menghubungkan konsep gaya dengan peristiwa sehari-hari.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MENU MATERI BERTAHAP -->
+    <section id="sec-materi" class="section">
+      <div class="card">
+        <h2 class="section-title">📚 Materi Pembelajaran Bertahap</h2>
+        <p class="section-sub">Pelajari setiap tahap secara berurutan dari Tahap 1 sampai Tahap 5.</p>
+
+        <div class="materi-stepper">
+          <button class="step-pill active" onclick="showMateriStep(0, this)">1. Gerak &amp; Gaya</button>
+          <button class="step-pill" onclick="showMateriStep(1, this)">2. Jarak &amp; Perpindahan</button>
+          <button class="step-pill" onclick="showMateriStep(2, this)">3. Kelajuan, Kecepatan &amp; Percepatan</button>
+          <button class="step-pill" onclick="showMateriStep(3, this)">4. Ragam Gaya</button>
+          <button class="step-pill" onclick="showMateriStep(4, this)">5. Pengaruh Gaya</button>
+        </div>
+
+        <!-- Tahap 1 -->
+        <div class="materi-pane active">
+          <h3>Tahap 1: Pengertian Gerak dan Gaya</h3>
+          <p style="margin-top:8px;"><strong>Gerak</strong> adalah perubahan posisi atau kedudukan suatu benda terhadap titik acuan tertentu. Gerak bersifat <em>relatif</em>—artinya benda dapat dikatakan bergerak terhadap satu titik acuan, tetapi diam terhadap titik acuan lain (misalnya penumpang duduk di dalam bus yang melaju).</p>
+          <p style="margin-top:10px;"><strong>Gaya</strong> adalah tarikan atau dorongan yang bekerja pada suatu benda sehingga dapat mengubah posisi, kecepatan, arah gerak, maupun bentuk benda. Satuan gaya dalam Sistem Internasional (SI) adalah <strong>Newton (N)</strong>.</p>
+          <div class="formula-box">
+            💡 Ingat: Gaya merupakan besaran vektor karena memiliki <strong>nilai (besar)</strong> dan <strong>arah</strong>.
+          </div>
+        </div>
+
+        <!-- Tahap 2 -->
+        <div class="materi-pane">
+          <h3>Tahap 2: Jarak dan Perpindahan</h3>
+          <div class="grid-2">
+            <div class="info-tile">
+              <h4>📏 Jarak (Besaran Skalar)</h4>
+              <p>Panjang seluruh lintasan yang ditempuh oleh suatu benda tanpa memperhatikan arah geraknya. Nilainya selalu positif.</p>
+              <p style="margin-top:8px;"><em>Contoh:</em> Kamu berjalan 40 m ke timur lalu berbalik 10 m ke barat. Total <strong>jarak = 40 + 10 = 50 meter</strong>.</p>
+            </div>
+            <div class="info-tile">
+              <h4>🧭 Perpindahan (Besaran Vektor)</h4>
+              <p>Perubahan posisi benda diukur dari titik awal ke titik akhir secara lurus beserta arahnya.</p>
+              <p style="margin-top:8px;"><em>Contoh:</em> Pada kasus yang sama, posisi akhirmu hanya bergeser <strong>40 - 10 = 30 meter ke timur</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tahap 3 -->
+        <div class="materi-pane">
+          <h3>Tahap 3: Kelajuan, Kecepatan, dan Percepatan</h3>
+          <div class="grid-3">
+            <div class="info-tile">
+              <h4>⏱️ Kelajuan ($v$)</h4>
+              <p>Jarak tempuh dibagi selang waktu. Ditampilkan pada speedometer kendaraan.</p>
+              <div class="formula-box">v = s / t</div>
+            </div>
+            <div class="info-tile">
+              <h4>➡️ Kecepatan ($\vec{v}$)</h4>
+              <p>Perpindahan dibagi selang waktu dengan memperhatikan arah gerak benda.</p>
+              <div class="formula-box">v = Δx / t</div>
+            </div>
+            <div class="info-tile">
+              <h4>🚀 Percepatan ($a$)</h4>
+              <p>Perubahan kecepatan setiap satuan waktu. Bernilai positif jika dipercepat, negatif jika diperlambat.</p>
+              <div class="formula-box">a = (v₂ - v₁) / t</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tahap 4 -->
+        <div class="materi-pane">
+          <h3>Tahap 4: Gaya Sentuh dan Gaya Tak Sentuh</h3>
+          <p>Berdasarkan ada tidaknya sentuhan langsung dengan benda, gaya terbagi menjadi dua kelompok utama:</p>
+          <div class="grid-3">
+            <div class="info-tile">
+              <span class="badge-sentuh">Gaya Sentuh</span>
+              <h4>1. Gaya Otot</h4>
+              <p>Gaya yang dihasilkan oleh kontraksi otot makhluk hidup. Contoh: mendorong meja, mengangkat tas, mengayuh sepeda.</p>
+            </div>
+            <div class="info-tile">
+              <span class="badge-sentuh">Gaya Sentuh</span>
+              <h4>2. Gaya Gesek</h4>
+              <p>Gaya yang timbul akibat sentuhan dua permukaan benda dan arahnya selalu berlawanan dengan arah gerak benda. Contoh: rem sepeda, gesekan ban dengan aspal.</p>
+            </div>
+            <div class="info-tile">
+              <span class="badge-sentuh">Gaya Sentuh</span>
+              <h4>3. Gaya Pegas</h4>
+              <p>Gaya yang ditimbulkan oleh benda elastis yang diregangkan atau ditekan. Contoh: ketapel, busur panah, pegas kasur.</p>
+            </div>
+            <div class="info-tile">
+              <span class="badge-taksentuh">Gaya Tak Sentuh</span>
+              <h4>4. Gaya Gravitasi</h4>
+              <p>Gaya tarik bumi terhadap seluruh benda bermassa di sekitarnya. Contoh: buah mangga jatuh ke tanah.</p>
+            </div>
+            <div class="info-tile">
+              <span class="badge-taksentuh">Gaya Tak Sentuh</span>
+              <h4>5. Gaya Magnet</h4>
+              <p>Gaya tarik atau tolak yang ditimbulkan oleh benda magnetik terhadap logam tertentu. Contoh: jarum kompas, magnet menarik paku.</p>
+            </div>
+            <div class="info-tile">
+              <span class="badge-taksentuh">Gaya Tak Sentuh</span>
+              <h4>6. Gaya Listrik</h4>
+              <p>Gaya tarik-menarik atau tolak-menolak antar muatan listrik. Contoh: penggaris plastik digosok rambut menarik potongan kertas.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tahap 5 -->
+        <div class="materi-pane">
+          <h3>Tahap 5: Pengaruh Gaya terhadap Gerak dan Bentuk Benda</h3>
+          <div class="grid-2">
+            <div class="info-tile">
+              <h4>1. Benda Diam Menjadi Bergerak</h4>
+              <p>Bola yang diam di titik penalti melesat setelah ditendang pemain.</p>
+            </div>
+            <div class="info-tile">
+              <h4>2. Benda Bergerak Menjadi Diam</h4>
+              <p>Sepeda yang melaju berhenti ketika tuas rem ditekan (gaya gesek).</p>
+            </div>
+            <div class="info-tile">
+              <h4>3. Mengubah Kecepatan &amp; Arah Gerak</h4>
+              <p>Pemain bulu tangkis memukul kok sehingga arah dan kecepatannya berubah drastis.</p>
+            </div>
+            <div class="info-tile">
+              <h4>4. Mengubah Bentuk Benda</h4>
+              <p>Tanah liat dibentuk menjadi guci, atau kaleng minuman penyok saat diremas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SIMULASI INTERAKTIF -->
+    <section id="sec-simulasi" class="section">
+      <div class="card">
+        <h2 class="section-title">🧪 Laboratorium Simulasi Gerak &amp; Gaya</h2>
+        <p class="section-sub">Ubah parameter di bawah ini dan amati bagaimana benda bereaksi secara langsung!</p>
+
+        <div class="sim-tabs">
+          <button class="sim-tab active" onclick="switchSim(0, this)">1. Gaya Dorong &amp; Gaya Gesek</button>
+          <button class="sim-tab" onclick="switchSim(1, this)">2. Simulasi Gaya Gravitasi</button>
+          <button class="sim-tab" onclick="switchSim(2, this)">3. Gaya Sentuh vs Tak Sentuh</button>
+        </div>
+
+        <!-- Simulasi 1: Dorong & Gesek -->
+        <div class="sim-panel active">
+          <div class="canvas-stage" id="stageDorong">
+            <div id="forceArrow" class="force-arrow" style="width:60px;"></div>
+            <div id="simBox" class="sim-box">10 kg</div>
+          </div>
+
+          <div class="controls-row">
+            <div>
+              <label><strong>Gaya Dorong (F):</strong> <span id="lblGaya">50</span> N</label><br>
+              <input type="range" id="sliderGaya" min="0" max="150" value="50" oninput="updateSimLabels()" style="width:100%;" />
+            </div>
+            <div>
+              <label><strong>Jenis Permukaan (Gaya Gesek):</strong></label><br>
+              <select id="selectPermukaan" onchange="updateSimLabels()" style="width:100%; padding:8px; border-radius:8px;">
+                <option value="5">Es Licin (Gesek kecil = 5 N)</option>
+                <option value="25" selected>Lantai Keramik (Gesek sedang = 25 N)</option>
+                <option value="60">Jalan Berbatu Kasar (Gesek besar = 60 N)</option>
+              </select>
+            </div>
+            <div style="display:flex; gap:8px; align-items:flex-end;">
+              <button class="btn btn-green" onclick="startDorongSim()">▶ Jalankan</button>
+              <button class="btn btn-outline" onclick="resetDorongSim()">↺ Reset</button>
+            </div>
+          </div>
+
+          <div class="telemetry">
+            <div class="tele-item">Resultan Gaya: <span id="outResultan">25 N</span></div>
+            <div class="tele-item">Percepatan (a = F/m): <span id="outPercepatan">2.5 m/s²</span></div>
+            <div class="tele-item">Kecepatan Sesaat: <span id="outKecepatan">0.0 m/s</span></div>
+            <div class="tele-item">Status Benda: <span id="outStatus">Siap didorong</span></div>
+          </div>
+        </div>
+
+        <!-- Simulasi 2: Gravitasi -->
+        <div class="sim-panel">
+          <div class="canvas-stage" id="stageGrav" style="height:250px;">
+            <div id="fallingApple" style="position:absolute; top:18px; left:46%; font-size:2.4rem; transition:none;">🍎</div>
+            <div style="position:absolute; bottom:56px; left:16px; background:#fff; padding:6px 12px; border-radius:8px; font-weight:700;">
+              Ketinggian Awal: 20 meter
+            </div>
+          </div>
+          <div class="controls-row">
+            <div>
+              <label><strong>Pilih Lokasi Gravitasi:</strong></label><br>
+              <select id="selectPlanet" style="width:100%; padding:8px; border-radius:8px;">
+                <option value="9.8" selected>Bumi (g = 9,8 m/s²)</option>
+                <option value="1.6">Bulan (g = 1,6 m/s²)</option>
+                <option value="24.8">Jupiter (g = 24,8 m/s²)</option>
+              </select>
+            </div>
+            <div style="display:flex; gap:8px; align-items:flex-end;">
+              <button class="btn btn-green" onclick="dropApple()">⬇ Jatuhkan Buah</button>
+              <button class="btn btn-outline" onclick="resetApple()">↺ Reset Posisi</button>
+            </div>
+          </div>
+          <div class="telemetry">
+            <div class="tele-item">Waktu Jatuh: <span id="gravTime">0.00 detik</span></div>
+            <div class="tele-item">Analisis: <span id="gravNote">Klik "Jatuhkan Buah" untuk mengamati pengaruh gravitasi.</span></div>
+          </div>
+        </div>
+
+        <!-- Simulasi 3: Sentuh vs Tak Sentuh -->
+        <div class="sim-panel">
+          <div class="grid-2">
+            <div class="info-tile" style="text-align:center;">
+              <span class="badge-sentuh">Gaya Sentuh (Kontak Langsung)</span>
+              <h4>Dorongan Tangan pada Kotak</h4>
+              <svg viewBox="0 0 260 110" width="100%" height="110">
+                <rect x="20" y="45" width="75" height="24" rx="10" fill="#f59e0b" />
+                <rect id="touchBox" x="98" y="32" width="60" height="50" rx="8" fill="#1565c0" />
+                <text x="128" y="62" fill="#fff" text-anchor="middle" font-weight="bold">Benda</text>
+              </svg>
+              <button class="btn btn-primary" onclick="demoSentuh()">Sentuh &amp; Dorong</button>
+              <p id="txtSentuh" style="margin-top:8px; font-size:0.9rem;">Tangan harus menyentuh kotak agar kotak berpindah.</p>
+            </div>
+
+            <div class="info-tile" style="text-align:center;">
+              <span class="badge-taksentuh">Gaya Tak Sentuh (Tanpa Kontak)</span>
+              <h4>Magnet Menarik Klip Besi</h4>
+              <svg viewBox="0 0 260 110" width="100%" height="110">
+                <rect x="25" y="32" width="55" height="50" rx="6" fill="#d32f2f" />
+                <text x="52" y="62" fill="#fff" text-anchor="middle" font-weight="bold">N | S</text>
+                <circle id="ironClip" cx="205" cy="57" r="14" fill="#64748b" />
+                <text x="205" y="88" text-anchor="middle" font-size="11">Paku Besi</text>
+              </svg>
+              <button class="btn btn-green" onclick="demoTakSentuh()">Aktifkan Medan Magnet</button>
+              <p id="txtTakSentuh" style="margin-top:8px; font-size:0.9rem;">Magnet menarik paku dari jarak jauh tanpa bersentuhan langsung.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VIDEO & ILUSTRASI -->
+    <section id="sec-ilustrasi" class="section">
+      <div class="card">
+        <h2 class="section-title">🎨 Ilustrasi Gaya dalam Kehidupan Sehari-hari</h2>
+        <p class="section-sub">Amati penerapan konsep gerak dan gaya pada lima peristiwa berikut:</p>
+
+        <div class="grid-3">
+          <!-- 1. Mendorong Meja -->
+          <div class="illus-card">
+            <svg class="illus-svg" viewBox="0 0 220 130">
+              <rect x="95" y="55" width="90" height="12" fill="#8d6e63" />
+              <rect x="105" y="67" width="10" height="45" fill="#5d4037" />
+              <rect x="165" y="67" width="10" height="45" fill="#5d4037" />
+              <circle cx="55" cy="40" r="14" fill="#1565c0" />
+              <line x1="55" y1="54" x2="55" y2="90" stroke="#1565c0" stroke-width="6" />
+              <line x1="55" y1="62" x2="95" y2="62" stroke="#1565c0" stroke-width="5" />
+              <line x1="55" y1="90" x2="42" y2="112" stroke="#1565c0" stroke-width="5" />
+              <line x1="55" y1="90" x2="70" y2="112" stroke="#1565c0" stroke-width="5" />
+              <polygon points="190,56 208,61 190,66" fill="#ffb300" />
+            </svg>
+            <h4>1. Mendorong Meja</h4>
+            <p style="font-size:0.9rem;">Menggunakan <strong>gaya otot</strong> berupa dorongan ke depan sehingga meja berpindah tempat.</p>
+          </div>
+
+          <!-- 2. Menarik Gerobak -->
+          <div class="illus-card">
+            <svg class="illus-svg" viewBox="0 0 220 130">
+              <rect x="25" y="45" width="80" height="45" rx="6" fill="#2e7d32" />
+              <circle cx="45" cy="98" r="14" fill="#1e293b" />
+              <circle cx="88" cy="98" r="14" fill="#1e293b" />
+              <line x1="105" y1="68" x2="148" y2="68" stroke="#5d4037" stroke-width="4" />
+              <circle cx="165" cy="42" r="14" fill="#1565c0" />
+              <line x1="165" y1="56" x2="165" y2="92" stroke="#1565c0" stroke-width="6" />
+              <line x1="165" y1="68" x2="145" y2="68" stroke="#1565c0" stroke-width="5" />
+              <line x1="165" y1="92" x2="152" y2="112" stroke="#1565c0" stroke-width="5" />
+              <line x1="165" y1="92" x2="180" y2="112" stroke="#1565c0" stroke-width="5" />
+            </svg>
+            <h4>2. Menarik Gerobak</h4>
+            <p style="font-size:0.9rem;"><strong>Gaya otot tarikan</strong> melawan <strong>gaya gesek</strong> roda pada permukaan jalan.</p>
+          </div>
+
+          <!-- 3. Mengayuh Sepeda -->
+          <div class="illus-card">
+            <svg class="illus-svg" viewBox="0 0 220 130">
+              <circle cx="65" cy="92" r="20" fill="none" stroke="#1565c0" stroke-width="4" />
+              <circle cx="155" cy="92" r="20" fill="none" stroke="#1565c0" stroke-width="4" />
+              <polyline points="65,92 102,62 138,62 155,92 102,92 65,92" fill="none" stroke="#ffb300" stroke-width="4" />
+              <line x1="102" y1="62" x2="96" y2="48" stroke="#1e293b" stroke-width="4" />
+              <line x1="138" y1="62" x2="134" y2="46" stroke="#1e293b" stroke-width="4" />
+            </svg>
+            <h4>3. Mengayuh Sepeda</h4>
+            <p style="font-size:0.9rem;">Gaya otot memutar pedal, sedangkan gaya gesek ban dengan jalan mencegah sepeda selip.</p>
+          </div>
+
+          <!-- 4. Bola Menggelinding -->
+          <div class="illus-card">
+            <svg class="illus-svg" viewBox="0 0 220 130">
+              <line x1="20" y1="102" x2="200" y2="102" stroke="#2e7d32" stroke-width="6" />
+              <circle cx="115" cy="82" r="18" fill="#ffb300" stroke="#1e293b" stroke-width="3" />
+              <line x1="142" y1="82" x2="178" y2="82" stroke="#1565c0" stroke-width="4" />
+              <polygon points="178,77 190,82 178,87" fill="#1565c0" />
+              <line x1="88" y1="96" x2="55" y2="96" stroke="#d32f2f" stroke-width="3" />
+              <polygon points="55,92 45,96 55,100" fill="#d32f2f" />
+            </svg>
+            <h4>4. Bola Menggelinding</h4>
+            <p style="font-size:0.9rem;">Bola lama-kelamaan melambat dan berhenti karena <strong>gaya gesek</strong> rumput berlawanan arah gerak.</p>
+          </div>
+
+          <!-- 5. Buah Jatuh -->
+          <div class="illus-card">
+            <svg class="illus-svg" viewBox="0 0 220 130">
+              <rect x="45" y="30" width="18" height="82" fill="#6d4c41" />
+              <circle cx="65" cy="35" r="32" fill="#2e7d32" />
+              <circle cx="135" cy="76" r="12" fill="#d32f2f" />
+              <line x1="135" y1="42" x2="135" y2="58" stroke="#1565c0" stroke-width="3" stroke-dasharray="4 3" />
+              <line x1="135" y1="92" x2="135" y2="108" stroke="#ffb300" stroke-width="4" />
+              <polygon points="130,106 135,116 140,106" fill="#ffb300" />
+            </svg>
+            <h4>5. Buah Jatuh dari Pohon</h4>
+            <p style="font-size:0.9rem;">Mengalami gerak lurus dipercepat ke bawah akibat <strong>gaya gravitasi bumi</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Pembelajaran -->
+      <div class="card green-top">
+        <h3 style="color:var(--primary-green); margin-bottom:8px;">🎬 Video Pendukung Pembelajaran</h3>
+        <p style="color:var(--text-muted); margin-bottom:12px;">Tonton video penjelasan konsep gerak dan gaya berikut (pastikan perangkat terhubung ke internet):</p>
+        <div class="video-grid">
+          <div>
+            <div class="video-box">
+              <iframe src="https://www.youtube.com/embed/videoseries?list=PL861E246A4D45F3F1" title="Video Pembelajaran Gerak dan Gaya" allowfullscreen></iframe>
+            </div>
+            <p style="margin-top:8px; font-weight:600; font-size:0.92rem;">Video 1: Konsep Gerak Benda dan Hukum Newton</p>
+          </div>
+          <div class="info-tile" style="display:flex; flex-direction:column; justify-content:center;">
+            <h4>💡 Tips Mengamati Video (Pendekatan PBL)</h4>
+            <ul style="padding-left:18px; margin-top:8px;">
+              <li>Catat minimal 3 peristiwa gerak yang ada di sekitar sekolahmu.</li>
+              <li>Identifikasi gaya apa saja yang bekerja pada peristiwa tersebut.</li>
+              <li>Diskusikan bersama teman sebangku sebelum mengerjakan Kuis!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PERMAINAN EDUKATIF DRAG & DROP -->
+    <section id="sec-game" class="section">
+      <div class="card yellow-top">
+        <h2 class="section-title">🎮 Permainan Edukatif: Cocokkan Jenis Gaya!</h2>
+        <p class="section-sub">
+          <strong>Cara Bermain:</strong> Seret (<em>drag &amp; drop</em>) kartu peristiwa ke kotak jenis gaya yang tepat. 
+          <em>(Di HP/Tablet: ketuk kartu peristiwa terlebih dahulu, lalu ketuk kotak tujuan!)</em>
+        </p>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div class="tele-item">Skor Permainan: <span id="gameScore">0</span> / 60</div>
+          <div id="gameFeedback" style="font-weight:700; color:var(--primary-blue);"></div>
+          <button class="btn btn-yellow" onclick="initGame()">🔄 Ulangi Permainan</button>
+        </div>
+
+        <div class="game-layout">
+          <div class="drag-bank">
+            <h4 style="margin-bottom:10px; color:var(--primary-blue);">📦 Kartu Peristiwa Sehari-hari</h4>
+            <div id="dragItemsContainer"></div>
+          </div>
+
+          <div class="drop-zones" id="dropZonesContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KUIS INTERAKTIF (15 SOAL) -->
+    <section id="sec-kuis" class="section">
+      <div class="card">
+        <h2 class="section-title">📝 Kuis Evaluasi Gerak Benda &amp; Ragam Gaya</h2>
+        <p class="section-sub">Terdiri dari 15 soal pilihan ganda (Mudah, Sedang, dan HOTS). Bacalah soal dengan teliti!</p>
+
+        <div class="quiz-meta">
+          <span>Soal <span id="qNumber">1</span> dari 15</span>
+          <span id="qDiffBadge" class="diff-badge diff-mudah">MUDAH</span>
+          <span>Benar: <span id="qCorrectCount">0</span> | Salah: <span id="qWrongCount">0</span></span>
+        </div>
+
+        <div id="quizBody">
+          <h3 id="qText" style="margin-bottom:16px; font-size:1.15rem;"></h3>
+          <div id="qOptions"></div>
+          <div id="qFeedback" class="feedback-box"></div>
+          <div style="margin-top:16px; text-align:right;">
+            <button id="btnNextQ" class="btn btn-primary" onclick="nextQuestion()" style="display:none;">Soal Berikutnya ➡</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. EVALUASI AKHIR & INTEGRASI GOOGLE -->
+    <section id="sec-evaluasi" class="section">
+      <div class="card green-top" style="text-align:center;">
+        <h2 class="section-title">🏆 Hasil Evaluasi Akhir Peserta Didik</h2>
+        <p class="section-sub">Berikut adalah rekap hasil belajar dan pengerjaan kuis Anda.</p>
+
+        <div style="background:var(--light-blue); display:inline-block; padding:10px 24px; border-radius:999px; font-weight:700; color:var(--primary-blue);">
+          Nama: <span id="evalNama">-</span> &nbsp;|&nbsp; Kelas: <span id="evalKelas">-</span>
+        </div>
+
+        <div class="score-circle">
+          <span style="font-size:0.85rem; font-weight:600;">NILAI AKHIR</span>
+          <span id="evalScore" class="num">0</span>
+          <span style="font-size:0.8rem;">Skala 0 - 100</span>
+        </div>
+
+        <p id="evalMotivation" style="max-width:650px; margin:0 auto; font-size:1.05rem; font-weight:600; color:var(--primary-green);">
+          Silakan selesaikan kuis 15 soal terlebih dahulu untuk melihat nilai dan pesan motivasi Anda!
+        </p>
+
+        <div class="eval-stats">
+          <div class="stat-card">
+            <span>Jawaban Benar</span>
+            <strong id="evalBenar" style="color:var(--primary-green);">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Jawaban Salah</span>
+            <strong id="evalSalah" style="color:var(--danger);">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Persentase Keberhasilan</span>
+            <strong id="evalPersen">0%</strong>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button class="btn btn-primary" onclick="kirimKeSpreadsheet()">☁️ Simpan Nilai ke Google Spreadsheet</button>
+          <button class="btn btn-yellow" onclick="ulangKuis()">🔄 Ulangi Kuis</button>
+          <a id="btnOpenSheet" href="#" target="_blank" class="btn btn-green">📊 Buka Google Spreadsheet (Guru)</a>
+          <a id="btnOpenDocs" href="#" target="_blank" class="btn btn-outline">📄 Rangkuman &amp; LKPD (Google Docs)</a>
+        </div>
+
+        <div id="syncStatus" class="status-toast"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =====================================================================
+       KONFIGURASI INTEGRASI GOOGLE (WAJIB DIISI OLEH GURU)
+       ===================================================================== */
+    const GOOGLE_CONFIG = {
+      // 1. Tempel URL Web App dari Google Apps Script di bawah ini:
+      APPS_SCRIPT_URL: "https://script.google.com/macros/s/PASTE_ID_WEB_APP_ANDA_DISINI/exec",
+      // 2. Tempel URL Google Spreadsheet untuk tombol khusus Guru:
+      SPREADSHEET_URL: "https://docs.google.com/spreadsheets/d/PASTE_ID_SPREADSHEET_ANDA_DISINI/edit",
+      // 3. Tempel URL Google Docs untuk Rangkuman Materi / LKPD Digital:
+      GOOGLE_DOCS_URL: "https://docs.google.com/document/d/PASTE_ID_GOOGLE_DOCS_ANDA_DISINI/edit"
+    };
+
+    // Pasang tautan Google Docs & Google Spreadsheet ke tombol HTML
+    document.getElementById("linkDocsHero").href = GOOGLE_CONFIG.GOOGLE_DOCS_URL;
+    document.getElementById("btnOpenDocs").href = GOOGLE_CONFIG.GOOGLE_DOCS_URL;
+    document.getElementById("btnOpenSheet").href = GOOGLE_CONFIG.SPREADSHEET_URL;
+
+    /* =====================================================================
+       IDENTITAS PESERTA DIDIK & NAVIGASI HALAMAN
+       ===================================================================== */
+    let studentData = {
+      nama: "",
+      kelas: ""
+    };
+
+    function mulaiBelajar() {
+      const nama = document.getElementById("inputNama").value.trim();
+      const kelas = document.getElementById("inputKelas").value;
+
+      if (!nama || !kelas) {
+        alert("Halo! Silakan isi Nama Lengkap dan pilih Kelas terlebih dahulu sebelum mulai belajar.");
+        return;
+      }
+
+      studentData.nama = nama;
+      studentData.kelas = kelas;
+
+      const badge = document.getElementById("studentBadge");
+      badge.textContent = `👤 ${nama} (${kelas})`;
+      badge.style.display = "inline-block";
+
+      document.getElementById("evalNama").textContent = nama;
+      document.getElementById("evalKelas").textContent = kelas;
+
+      document.getElementById("sec-pembuka").classList.remove("active");
+      document.getElementById("mainNav").style.display = "block";
+      showSection("materi", document.querySelector(".nav-btn"));
+    }
+
+    function showSection(sectionId, btnEl) {
+      document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById("sec-" + sectionId).classList.add("active");
+
+      if (btnEl) {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btnEl.classList.add("active");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showMateriStep(index, btnEl) {
+      document.querySelectorAll(".materi-pane").forEach((pane, i) => {
+        pane.classList.toggle("active", i === index);
+      });
+      document.querySelectorAll(".step-pill").forEach(pill => pill.classList.remove("active"));
+      btnEl.classList.add("active");
+    }
+
+    /* =====================================================================
+       SIMULASI INTERAKTIF
+       ===================================================================== */
+    function switchSim(index, btnEl) {
+      document.querySelectorAll(".sim-panel").forEach((p, i) => p.classList.toggle("active", i === index));
+      document.querySelectorAll(".sim-tab").forEach(t => t.classList.remove("active"));
+      btnEl.classList.add("active");
+    }
+
+    let simInterval = null;
+    let boxPos = 24;
+    let boxVel = 0;
+
+    function updateSimLabels() {
+      const F = Number(document.getElementById("sliderGaya").value);
+      const fk = Number(document.getElementById("selectPermukaan").value);
+      document.getElementById("lblGaya").textContent = F;
+      document.getElementById("forceArrow").style.width = Math.max(10, F * 0.8) + "px";
+
+      const resultan = Math.max(0, F - fk);
+      const acc = (resultan / 10).toFixed(2);
+      document.getElementById("outResultan").textContent = resultan + " N";
+      document.getElementById("outPercepatan").textContent = acc + " m/s²";
+    }
+
+    function startDorongSim() {
+      clearInterval(simInterval);
+      const F = Number(document.getElementById("sliderGaya").value);
+      const fk = Number(document.getElementById("selectPermukaan").value);
+      const stageWidth = document.getElementById("stageDorong").clientWidth - 96;
+
+      if (F <= fk) {
+        document.getElementById("outStatus").textContent = "Diam! Gaya dorong ≤ gaya gesek.";
+        return;
+      }
+
+      const acc = (F - fk) / 10;
+      document.getElementById("outStatus").textContent = "Bergerak dipercepat!";
+
+      simInterval = setInterval(() => {
+        boxVel += acc * 0.12;
+        boxPos += boxVel;
+        if (boxPos >= stageWidth) {
+          boxPos = stageWidth;
+          clearInterval(simInterval);
+          document.getElementById("outStatus").textContent = "Mencapai ujung lintasan!";
+        }
+        document.getElementById("simBox").style.left = boxPos + "px";
+        document.getElementById("forceArrow").style.left = Math.max(0, boxPos - 55) + "px";
+        document.getElementById("outKecepatan").textContent = boxVel.toFixed(1) + " m/s";
+      }, 40);
+    }
+
+    function resetDorongSim() {
+      clearInterval(simInterval);
+      boxPos = 24;
+      boxVel = 0;
+      document.getElementById("simBox").style.left = "24px";
+      document.getElementById("forceArrow").style.left = "0px";
+      document.getElementById("outKecepatan").textContent = "0.0 m/s";
+      document.getElementById("outStatus").textContent = "Siap didorong";
+      updateSimLabels();
+    }
+
+    // Simulasi Gravitasi
+    let gravTimer = null;
+    function dropApple() {
+      clearInterval(gravTimer);
+      const g = Number(document.getElementById("selectPlanet").value);
+      const apple = document.getElementById("fallingApple");
+      let t = 0;
+      let y = 18;
+      const groundY = 165;
+
+      gravTimer = setInterval(() => {
+        t += 0.05;
+        y = 18 + 0.5 * g * t * t * 8;
+        if (y >= groundY) {
+          y = groundY;
+          clearInterval(gravTimer);
+          document.getElementById("gravNote").textContent = `Semakin besar gravitasi (g = ${g} m/s²), semakin cepat buah menyentuh tanah!`;
+        }
+        apple.style.top = y + "px";
+        document.getElementById("gravTime").textContent = t.toFixed(2) + " detik";
+      }, 40);
+    }
+
+    function resetApple() {
+      clearInterval(gravTimer);
+      document.getElementById("fallingApple").style.top = "18px";
+      document.getElementById("gravTime").textContent = "0.00 detik";
+      document.getElementById("gravNote").textContent = "Klik \"Jatuhkan Buah\" untuk mengamati pengaruh gravitasi.";
+    }
+
+    // Simulasi Sentuh vs Tak Sentuh
+    function demoSentuh() {
+      const box = document.getElementById("touchBox");
+      box.setAttribute("x", "145");
+      document.getElementById("txtSentuh").textContent = "Berhasil! Kontak langsung mendorong benda bergeser ke kanan.";
+      setTimeout(() => box.setAttribute("x", "98"), 1500);
+    }
+
+    function demoTakSentuh() {
+      const clip = document.getElementById("ironClip");
+      clip.setAttribute("cx", "96");
+      document.getElementById("txtTakSentuh").textContent = "Berhasil! Paku tertarik menempel ke kutub magnet tanpa sentuhan awal.";
+      setTimeout(() => clip.setAttribute("cx", "205"), 1600);
+    }
+
+    /* =====================================================================
+       PERMAINAN EDUKATIF DRAG & DROP (MENDUKUNG MOUSE & SENTUHAN HP)
+       ===================================================================== */
+    const gamePairs = [
+      { id: "g1", text: "Mengayuh sepeda ke sekolah", type: "Gaya Otot" },
+      { id: "g2", text: "Kampas rem menghentikan roda", type: "Gaya Gesek" },
+      { id: "g3", text: "Anak panah melesat dari busur", type: "Gaya Pegas" },
+      { id: "g4", text: "Buah durian jatuh ke tanah", type: "Gaya Gravitasi" },
+      { id: "g5", text: "Jarum kompas menunjuk utara", type: "Gaya Magnet" },
+      { id: "g6", text: "Sisir plastik menarik potongan kertas", type: "Gaya Listrik" }
+    ];
+
+    let gameScore = 0;
+    let selectedTouchCard = null;
+
+    function initGame() {
+      gameScore = 0;
+      selectedTouchCard = null;
+      document.getElementById("gameScore").textContent = "0";
+      document.getElementById("gameFeedback").textContent = "Ayo pasangkan semua peristiwa!";
+
+      const bank = document.getElementById("dragItemsContainer");
+      const zones = document.getElementById("dropZonesContainer");
+      bank.innerHTML = "";
+      zones.innerHTML = "";
+
+      const shuffled = [...gamePairs].sort(() => Math.random() - 0.5);
+      shuffled.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "drag-item";
+        div.id = item.id;
+        div.draggable = true;
+        div.textContent = item.text;
+        div.dataset.type = item.type;
+
+        div.addEventListener("dragstart", e => {
+          e.dataTransfer.setData("text/plain", item.id);
+        });
+
+        // Dukungan tap/sentuh untuk layar HP & Tablet
+        div.addEventListener("click", () => {
+          document.querySelectorAll(".drag-item").forEach(el => el.classList.remove("selected-touch"));
+          div.classList.add("selected-touch");
+          selectedTouchCard = item.id;
+          document.getElementById("gameFeedback").textContent = `Kartu dipilih: "${item.text}". Ketuk kotak jenis gaya yang sesuai!`;
+        });
+
+        bank.appendChild(div);
+      });
+
+      gamePairs.forEach(zoneData => {
+        const zone = document.createElement("div");
+        zone.className = "drop-zone";
+        zone.dataset.accept = zoneData.type;
+        zone.innerHTML = `<h4>🎯 ${zoneData.type}</h4>`;
+
+        zone.addEventListener("dragover", e => {
+          e.preventDefault();
+          zone.classList.add("drag-over");
+        });
+
+        zone.addEventListener("dragleave", () => zone.classList.remove("drag-over"));
+
+        zone.addEventListener("drop", e => {
+          e.preventDefault();
+          zone.classList.remove("drag-over");
+          const draggedId = e.dataTransfer.getData("text/plain");
+          checkGameMatch(draggedId, zone);
+        });
+
+        zone.addEventListener("click", () => {
+          if (selectedTouchCard) {
+            checkGameMatch(selectedTouchCard, zone);
+            selectedTouchCard = null;
+          }
+        });
+
+        zones.appendChild(zone);
+      });
+    }
+
+    function checkGameMatch(cardId, zoneEl) {
+      const cardEl = document.getElementById(cardId);
+      if (!cardEl) return;
+
+      const cardType = cardEl.dataset.type;
+      const zoneType = zoneEl.dataset.accept;
+
+      if (cardType === zoneType) {
+        gameScore += 10;
+        document.getElementById("gameScore").textContent = gameScore;
+        const badge = document.createElement("div");
+        badge.className = "matched-badge";
+        badge.textContent = "✔ " + cardEl.textContent;
+        zoneEl.appendChild(badge);
+        cardEl.remove();
+
+        if (gameScore === 60) {
+          document.getElementById("gameFeedback").textContent = "🎉 Luar biasa! Semua 6 jenis gaya berhasil dicocokkan dengan tepat!";
+        } else {
+          document.getElementById("gameFeedback").textContent = "✅ Tepat sekali! (+10 poin)";
+        }
+      } else {
+        cardEl.classList.remove("selected-touch");
+        document.getElementById("gameFeedback").textContent = "❌ Kurang tepat, coba perhatikan kembali ciri gaya tersebut!";
+      }
+    }
+
+    /* =====================================================================
+       BANK SOAL KUIS INTERAKTIF (15 SOAL: MUDAH, SEDANG, HOTS)
+       ===================================================================== */
+    const quizQuestions = [
+      // 1-5 MUDAH
+      {
+        diff: "MUDAH",
+        q: "1. Suatu benda dikatakan bergerak apabila mengalami perubahan ....",
+        opts: [
+          "Warna dan ukuran terhadap waktu",
+          "Posisi atau kedudukan terhadap titik acuan tertentu",
+          "Massa benda ketika berpindah tempat",
+          "Bentuk permukaan akibat suhu udara"
+        ],
+        ans: 1,
+        exp: "Gerak adalah perubahan posisi atau kedudukan suatu benda terhadap titik acuan tertentu."
+      },
+      {
+        diff: "MUDAH",
+        q: "2. Tarikan atau dorongan yang dapat memengaruhi gerak dan bentuk benda disebut ....",
+        opts: ["Kelajuan", "Perpindahan", "Gaya", "Lintasan"],
+        ans: 2,
+        exp: "Gaya didefinisikan sebagai tarikan atau dorongan yang bekerja pada suatu benda."
+      },
+      {
+        diff: "MUDAH",
+        q: "3. Manakah di bawah ini yang termasuk kelompok gaya tak sentuh?",
+        opts: [
+          "Gaya otot, gaya gesek, dan gaya pegas",
+          "Gaya gravitasi, gaya magnet, dan gaya listrik",
+          "Gaya gesek, gaya magnet, dan gaya otot",
+          "Gaya pegas, gaya listrik, dan gaya dorong"
+        ],
+        ans: 1,
+        exp: "Gaya gravitasi, gaya magnet, dan gaya listrik bekerja tanpa memerlukan kontak fisik langsung antar benda."
+      },
+      {
+        diff: "MUDAH",
+        q: "4. Buah kelapa yang sudah tua terlepas dari tangkainya dan jatuh ke tanah karena pengaruh ....",
+        opts: ["Gaya pegas", "Gaya magnet", "Gaya gravitasi bumi", "Gaya gesek udara"],
+        ans: 2,
+        exp: "Gaya gravitasi bumi menarik setiap benda bermassa menuju pusat bumi."
+      },
+      {
+        diff: "MUDAH",
+        q: "5. Ketika pembuat gerabah membentuk tanah liat menjadi vas bunga, hal ini membuktikan bahwa gaya dapat ....",
+        opts: [
+          "Mengubah bentuk benda",
+          "Menghentikan benda bergerak",
+          "Mempercepat gerak benda",
+          "Mengubah massa benda"
+        ],
+        ans: 0,
+        exp: "Tekanan tangan (gaya otot) pada tanah liat yang plastis mengubah bentuknya menjadi vas bunga."
+      },
+      // 6-10 SEDANG
+      {
+        diff: "SEDANG",
+        q: "6. Ani berjalan 60 meter ke arah utara, kemudian berbalik arah sejauh 20 meter ke selatan. Berapakah jarak dan perpindahan yang ditempuh Ani?",
+        opts: [
+          "Jarak 40 m, perpindahan 80 m ke utara",
+          "Jarak 80 m, perpindahan 40 m ke utara",
+          "Jarak 80 m, perpindahan 40 m ke selatan",
+          "Jarak 60 m, perpindahan 20 m ke utara"
+        ],
+        ans: 1,
+        exp: "Jarak = total lintasan (60 + 20 = 80 m). Perpindahan = selisih posisi awal ke akhir (60 - 20 = 40 m ke utara)."
+      },
+      {
+        diff: "SEDANG",
+        q: "7. Sebuah sepeda motor menempuh jarak 300 meter dalam waktu 20 sekon. Kelajuan sepeda motor tersebut adalah ....",
+        opts: ["10 m/s", "15 m/s", "20 m/s", "60 m/s"],
+        ans: 1,
+        exp: "Kelajuan v = s / t = 300 m / 20 s = 15 m/s."
+      },
+      {
+        diff: "SEDANG",
+        q: "8. Alur atau pola ukiran pada permukaan ban sepeda motor dibuat dengan tujuan untuk ....",
+        opts: [
+          "Memperkecil gaya gesek agar motor lebih ringan",
+          "Memperbesar gaya gesek dengan aspal agar tidak mudah tergelincir",
+          "Mengurangi gaya gravitasi saat melewati tanjakan",
+          "Menambah gaya pegas pada roda kendaraan"
+        ],
+        ans: 1,
+        exp: "Alur ban memperbesar gaya gesek antara ban dan jalan basah/aspal sehingga mencegah selip."
+      },
+      {
+        diff: "SEDANG",
+        q: "9. Budi dan Doni mendorong sebuah lemari ke arah kanan masing-masing dengan gaya 45 N dan 35 N. Jika gaya gesek lantai sebesar 20 N ke kiri, resultan gaya yang bekerja pada lemari adalah ....",
+        opts: ["60 N ke kanan", "80 N ke kanan", "100 N ke kanan", "60 N ke kiri"],
+        ans: 0,
+        exp: "Resultan gaya R = (45 N + 35 N) - 20 N = 80 N - 20 N = 60 N ke arah kanan."
+      },
+      {
+        diff: "SEDANG",
+        q: "10. Perbedaan utama antara kelajuan dan kecepatan terletak pada ....",
+        opts: [
+          "Satuan internasional yang digunakan",
+          "Alat ukur yang dipakai di kendaraan",
+          "Kelajuan termasuk besaran skalar, sedangkan kecepatan besaran vektor (memiliki arah)",
+          "Kelajuan selalu bernilai lebih kecil dari kecepatan"
+        ],
+        ans: 2,
+        exp: "Kelajuan hanya memiliki nilai (skalar), sedangkan kecepatan memiliki nilai dan arah (vektor)."
+      },
+      // 11-15 HOTS
+      {
+        diff: "HOTS",
+        q: "11. (HOTS) Seorang siswa duduk diam di dalam kereta api yang melaju dengan kecepatan 72 km/jam melewati stasiun. Pernyataan analisis gerak yang paling tepat adalah ....",
+        opts: [
+          "Siswa diam terhadap tiang listrik di stasiun, tetapi bergerak terhadap kursi kereta",
+          "Siswa diam terhadap masinis kereta, tetapi bergerak terhadap pohon di luar stasiun",
+          "Siswa bergerak terhadap jendela kereta dan diam terhadap peron stasiun",
+          "Siswa tidak mengalami gerak sama sekali karena duduk tenang"
+        ],
+        ans: 1,
+        exp: "Gerak bersifat relatif: jarak siswa terhadap masinis tetap (diam), tetapi posisinya terus berubah terhadap pohon di luar kereta (bergerak)."
+      },
+      {
+        diff: "HOTS",
+        q: "12. (HOTS) Dua buah kotak identik A dan B masing-masing didorong dengan gaya 50 N. Kotak A meluncur lebih cepat daripada kotak B. Hipotesis paling logis untuk menjelaskan fenomena ini adalah ....",
+        opts: [
+          "Permukaan lintasan kotak A lebih kasar daripada kotak B",
+          "Gaya gesek yang bekerja pada lintasan kotak B lebih besar daripada kotak A",
+          "Gravitasi pada kotak A lebih kecil daripada kotak B",
+          "Gaya dorong pada kotak A berubah menjadi gaya listrik"
+        ],
+        ans: 1,
+        exp: "Dengan gaya dorong dan massa sama, percepatan lebih kecil pada kotak B disebabkan oleh gaya gesek permukaan yang lebih besar."
+      },
+      {
+        diff: "HOTS",
+        q: "13. (HOTS) Sebuah mobil melaju dengan kecepatan awal 10 m/s, kemudian pengemudi menginjak pedal gas sehingga dalam 5 sekon kecepatannya menjadi 25 m/s. Besar percepatan mobil tersebut adalah ....",
+        opts: ["2 m/s²", "3 m/s²", "5 m/s²", "7 m/s²"],
+        ans: 1,
+        exp: "Percepatan a = (v₂ - v₁) / t = (25 - 10) / 5 = 15 / 5 = 3 m/s²."
+      },
+      {
+        diff: "HOTS",
+        q: "14. (HOTS) Mengapa astronot yang berjalan di permukaan Bulan tampak melompat lebih tinggi dan melayang lebih lama dibandingkan saat melompat di Bumi dengan tenaga otot yang sama?",
+        opts: [
+          "Di Bulan tidak terdapat gaya gesek sepatu astronot",
+          "Gaya magnet Bulan mendorong tubuh astronot ke atas",
+          "Percepatan gravitasi Bulan sekitar seperenam gravitasi Bumi sehingga gaya tarik ke bawah jauh lebih kecil",
+          "Massa tubuh astronot berkurang drastis saat berada di Bulan"
+        ],
+        ans: 2,
+        exp: "Massa astronot tetap, tetapi percepatan gravitasi Bulan (1,6 m/s²) jauh lebih kecil daripada Bumi (9,8 m/s²), sehingga gaya tarik ke bawah lebih lemah."
+      },
+      {
+        diff: "HOTS",
+        q: "15. (HOTS) Dalam pertandingan tarik tambang, Tim Biru menarik ke kiri dengan gaya total 420 N dan Tim Hijau menarik ke kanan dengan gaya total 420 N. Bagaimana kondisi tali tambang tersebut?",
+        opts: [
+          "Tali bergerak ke kiri dengan kecepatan konstan",
+          "Tali bergerak ke kanan karena gaya otot bertambah",
+          "Tali tetap diam di posisi setimbang karena resultan gaya sama dengan nol",
+          "Tali putus karena kedua gaya saling menjumlahkan menjadi 840 N"
+        ],
+        ans: 2,
+        exp: "Kedua gaya sama besar dan berlawanan arah (420 N - 420 N = 0 N), sehingga tali berada dalam keadaan setimbang (diam)."
+      }
+    ];
+
+    let currentQ = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let answeredCurrent = false;
+
+    function loadQuestion() {
+      const item = quizQuestions[currentQ];
+      answeredCurrent = false;
+
+      document.getElementById("qNumber").textContent = currentQ + 1;
+      document.getElementById("qText").textContent = item.q;
+
+      const badge = document.getElementById("qDiffBadge");
+      badge.textContent = item.diff;
+      badge.className = "diff-badge diff-" + item.diff.toLowerCase();
+
+      const optsDiv = document.getElementById("qOptions");
+      optsDiv.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      item.opts.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = `${letters[idx]}. ${optText}`;
+        btn.onclick = () => selectAnswer(idx, btn);
+        optsDiv.appendChild(btn);
+      });
+
+      const fb = document.getElementById("qFeedback");
+      fb.style.display = "none";
+      document.getElementById("btnNextQ").style.display = "none";
+    }
+
+    function selectAnswer(selectedIdx, btnEl) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const item = quizQuestions[currentQ];
+      const allBtns = document.querySelectorAll(".option-btn");
+      allBtns.forEach(b => b.disabled = true);
+
+      const fb = document.getElementById("qFeedback");
+      fb.style.display = "block";
+
+      if (selectedIdx === item.ans) {
+        correctCount++;
+        btnEl.classList.add("correct");
+        fb.className = "feedback-box ok";
+        fb.innerHTML = `<strong>✅ Jawaban Benar!</strong><br>${item.exp}`;
+      } else {
+        wrongCount++;
+        btnEl.classList.add("wrong");
+        allBtns[item.ans].classList.add("correct");
+        fb.className = "feedback-box err";
+        fb.innerHTML = `<strong>❌ Jawaban Kurang Tepat.</strong><br>${item.exp}`;
+      }
+
+      document.getElementById("qCorrectCount").textContent = correctCount;
+      document.getElementById("qWrongCount").textContent = wrongCount;
+
+      const nextBtn = document.getElementById("btnNextQ");
+      nextBtn.style.display = "inline-flex";
+      nextBtn.textContent = currentQ === quizQuestions.length - 1 ? "Lihat Hasil Evaluasi 🏆" : "Soal Berikutnya ➡";
+    }
+
+    function nextQuestion() {
+      if (currentQ < quizQuestions.length - 1) {
+        currentQ++;
+        loadQuestion();
+      } else {
+        tampilkanEvaluasi();
+        showSection("evaluasi", document.querySelectorAll(".nav-btn")[5]);
+      }
+    }
+
+    function tampilkanEvaluasi() {
+      const total = quizQuestions.length;
+      const nilai = Math.round((correctCount / total) * 100);
+
+      document.getElementById("evalScore").textContent = nilai;
+      document.getElementById("evalBenar").textContent = correctCount;
+      document.getElementById("evalSalah").textContent = wrongCount;
+      document.getElementById("evalPersen").textContent = nilai + "%";
+
+      let motivasi = "";
+      if (nilai >= 85) {
+        motivasi = "🌟 Istimewa! Pemahamanmu tentang Gerak Benda dan Ragam Gaya sangat kuat. Pertahankan rasa ingin tahumu!";
+      } else if (nilai >= 70) {
+        motivasi = "👏 Bagus sekali! Kamu sudah memahami sebagian besar konsep. Coba ulas kembali soal HOTS agar makin mahir.";
+      } else {
+        motivasi = "💪 Tetap semangat, Ilmuwan Muda! Pelajari kembali tahap materi & simulasi laboratorium, lalu coba ulangi kuis.";
+      }
+      document.getElementById("evalMotivation").textContent = motivasi;
+    }
+
+    function ulangKuis() {
+      currentQ = 0;
+      correctCount = 0;
+      wrongCount = 0;
+      document.getElementById("qCorrectCount").textContent = "0";
+      document.getElementById("qWrongCount").textContent = "0";
+      loadQuestion();
+      showSection("kuis", document.querySelectorAll(".nav-btn")[4]);
+    }
+
+    /* =====================================================================
+       KIRIM HASIL EVALUASI KE GOOGLE SPREADSHEET (APPS SCRIPT WEB APP)
+       ===================================================================== */
+    async function kirimKeSpreadsheet() {
+      const toast = document.getElementById("syncStatus");
+
+      if (!studentData.nama || !studentData.kelas) {
+        alert("Identitas siswa belum terisi. Silakan muat ulang halaman dan isi Nama serta Kelas.");
+        return;
+      }
+
+      if (GOOGLE_CONFIG.APPS_SCRIPT_URL.includes("PASTE_ID")) {
+        toast.style.display = "block";
+        toast.style.background = "#fef3c7";
+        toast.style.color = "#92400e";
+        toast.textContent = "⚠️ URL Google Apps Script belum dipasang oleh guru pada variabel GOOGLE_CONFIG.";
+        return;
+      }
+
+      const payload = {
+        tanggal: new Date().toLocaleString("id-ID"),
+        nama: studentData.nama,
+        kelas: studentData.kelas,
+        nilai: Math.round((correctCount / quizQuestions.length) * 100),
+        benar: correctCount,
+        salah: wrongCount
+      };
+
+      toast.style.display = "block";
+      toast.style.background = "#e3f2fd";
+      toast.style.color = "#1565c0";
+      toast.textContent = "⏳ Sedang mengirim nilai ke Google Spreadsheet...";
+
+      try {
+        await fetch(GOOGLE_CONFIG.APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        toast.style.background = "#dcfce7";
+        toast.style.color = "#166534";
+        toast.textContent = "✅ Nilai berhasil dikirim dan dicatat ke Google Spreadsheet guru!";
+      } catch (err) {
+        toast.style.background = "#fee2e2";
+        toast.style.color = "#991b1b";
+        toast.textContent = "❌ Gagal terhubung ke server Google. Periksa koneksi internet Anda.";
+      }
+    }
+
+    // Inisialisasi awal saat halaman dibuka
+    updateSimLabels();
+    initGame();
+    loadQuestion();
+  </script>
+</body>
+</html>
